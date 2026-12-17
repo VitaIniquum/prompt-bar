@@ -4,15 +4,13 @@ prompt-bar is a Claude Code mod that adds one row above the prompt box. It shows
 
 The bar only reads figures Claude Code already has. It makes no model calls. Only a press of Master prompt calls the model.
 
-## Why it exists
+## Why prompt-bar?
 
-Three numbers decide how a session goes, and they are hard to see while you work:
-
-1. **Context fill.** A full context window makes replies slower and can trigger compaction.
-2. **Usage limits.** The 5-hour and 7-day windows decide when you are blocked.
-3. **Prompt cache.** A warm cache makes the next request cheap. A cold cache re-sends the whole conversation at full cost.
-
-Checking these normally means running a command or opening a panel. prompt-bar keeps them on screen.
+- ✅ **Stop hitting limits blind?** The 5-hour and 7-day rings show how much you have used before you are blocked.
+- ✅ **Keep context under control?** The context ring shows how full the window is, before replies slow down or compaction starts.
+- ✅ **Save money on cache misses?** The cache label shows `warm` with minutes left, so you know when a request will be cheap and when it will re-send the whole conversation at full cost.
+- ✅ **Write better prompts without sending them?** Master prompt rewrites your draft and leaves it in the box for you to read first.
+- ✅ **Need to run a command to check any of this?** No. It stays on screen.
 
 ## What you see
 
