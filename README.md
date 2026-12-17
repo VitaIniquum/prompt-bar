@@ -49,6 +49,25 @@ Before the first response there are no readings. The rings show empty, the figur
 
 Each press uses your normal Claude usage and nothing more.
 
+## How the numbers are read
+
+Every figure comes from Claude Code's own session data. prompt-bar does not estimate or count tokens itself.
+
+| Bar item | Source | Notes |
+|---|---|---|
+| Context % | `session.usage().context.percent` | Share of the model's context window. Absent before the first response. |
+| 5h % | `rateLimits` entry `five_hour`, `percentUsed` | Empty before the first API response. |
+| 7d % | `rateLimits` entry `seven_day`, `percentUsed` | Same as 5h. |
+| Cache | `promptCache.isWarm`, `promptCache.expiresAt`, `promptCache.ttl` | Minutes left = `expiresAt` minus the current clock. |
+
+The bar redraws on two triggers: a completed turn or a one-point move in a limit (`session.measure`), and a 30-second timer so the cache minutes count down between turns.
+
+## Requirements
+
+- Claude Code with mod support (plugins that register `ui.render` hooks).
+- Windows, macOS or Linux. The install line below is PowerShell; on macOS or Linux copy the folder to `~/.claude/skills/` instead.
+- Nothing else. The mod has no npm, pip or system dependencies.
+
 ## Install
 
 Copy the `prompt-bar` folder into your skills folder, then start a new Claude Code session:
@@ -60,6 +79,59 @@ Copy-Item -Recurse prompt-bar "$env:USERPROFILE\.claude\skills\"
 ## Use
 
 Click **Master prompt**. In the terminal, press `ctrl+x` then `tab`, then `m`.
+
+Typical flow:
+
+1. Type a rough idea: `fix the login bug`.
+2. Press **✦ Master prompt**. The button reads `Rewriting…`.
+3. Read the expanded draft in the box. Edit it if you like.
+4. Press Enter to send it yourself.
+
+## Troubleshooting
+
+- **Bar missing after install**: start a new session. Mods load at session start, not mid-session.
+- **Figures show `–`**: no API response yet in this session. Send one message first.
+- **Cache shows `cold` right after a reply**: the cache may have expired between turns. The cache lifetime is set by the engine (`ttl` is `5m` or `1h`); a `5m` cache expires sooner.
+- **Master prompt does nothing**: the box is empty, or a call is already running. An empty draft shows a toast.
+- **Master prompt toast says the call failed**: the draft is unchanged. Check your plan limits; the call counts against them like any other request.
+- **Clipboard was overwritten**: you typed during the rewrite, so the mod copied the result instead of replacing your text. Paste it where you need it.
+
+## Development
+
+Layout:
+
+```
+prompt-bar/
+  .claude-plugin/plugin.json   name, version, description
+  hooks/hooks.json             points at the hooks module
+  hooks/register.tsx           the bar, the button and the event hooks
+  tests/bar.test.tsx           six tests, run with claude plugin test
+```
+
+Edit `register.tsx` and save. A running session reloads the mod after the current turn ends.
+
+Run the tests:
+
+```powershell
+claude plugin test prompt-bar
+```
+
+Expected: `6 pass, 0 fail`.
+
+Check the manifest and hooks:
+
+```powershell
+claude plugin validate prompt-bar
+```
+
+The validator also reports plugin-directory warnings (README, LICENSE, icon). They do not block running the mod.
+
+## Known gaps
+
+- The button hotkey `m` works only when the band has focus. There is no shortcut from the composer.
+- Master prompt rewrites the whole draft. It does not offer a diff or undo; the previous draft is lost once replaced, unless it is still on your clipboard.
+- No settings. The rewrite instructions are fixed in `register.tsx`.
+- The rewrite uses your session's model. There is no cheaper-model option yet.
 
 ## Test
 
