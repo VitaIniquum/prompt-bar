@@ -26,9 +26,9 @@ Left to right, one row:
 
 Before the first response there are no readings. The rings show empty, the figures show `–`, and the cache shows `cold`. The bar never shows a fake 0%.
 
-![prompt-bar illustrative mockup](images/mockup.svg)
+![prompt-bar live screenshot](images/screenshot.png)
 
-*Illustrative mockup, not a screenshot of the live bar.*
+*The bar in Claude Code, showing 20% context, 16% of the 5-hour limit, 23% of the 7-day limit, a warm 60-minute cache, and the Master prompt button.*
 
 ## How Master prompt works
 
