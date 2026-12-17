@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" font-family="Segoe UI, Arial, sans-serif">
+  <title>prompt-bar illustrative mockup (not a screenshot)</title>
+  <rect width="900" height="200" fill="#1e1e1e"/>
+  <text x="20" y="28" fill="#888" font-size="13">Illustrative mockup, not a screenshot of the live bar</text>
+  <rect x="20" y="45" width="860" height="48" rx="10" fill="#2a2a2a" stroke="#3a3a3a"/>
+  <!-- context ring 9% -->
+  <g transform="translate(40,69)">
+    <circle r="10" fill="none" stroke="#444" stroke-width="3"/>
+    <circle r="10" fill="none" stroke="#74a9ff" stroke-width="3" stroke-dasharray="5.65 62.8" transform="rotate(-90)"/>
+  </g>
+  <text x="58" y="74" fill="#eee" font-size="15"><tspan font-weight="bold">9%</tspan> <tspan fill="#aaa">context</tspan></text>
+  <!-- 5h ring 5% -->
+  <g transform="translate(200,69)">
+    <circle r="10" fill="none" stroke="#444" stroke-width="3"/>
+    <circle r="10" fill="none" stroke="#74a9ff" stroke-width="3" stroke-dasharray="3.14 62.8" transform="rotate(-90)"/>
+  </g>
+  <text x="218" y="74" fill="#eee" font-size="15"><tspan font-weight="bold">5%</tspan> <tspan fill="#aaa">5h</tspan></text>
+  <!-- 7d ring 42% -->
+  <g transform="translate(300,69)">
+    <circle r="10" fill="none" stroke="#444" stroke-width="3"/>
+    <circle r="10" fill="none" stroke="#74a9ff" stroke-width="3" stroke-dasharray="26.4 62.8" transform="rotate(-90)"/>
+  </g>
+  <text x="318" y="74" fill="#eee" font-size="15"><tspan font-weight="bold">42%</tspan> <tspan fill="#aaa">7d</tspan></text>
+  <!-- cache warm 53m -->
+  <g transform="translate(410,69)">
+    <circle r="10" fill="none" stroke="#444" stroke-width="3"/>
+    <circle r="10" fill="none" stroke="#ff9e64" stroke-width="3" stroke-dasharray="33 62.8" transform="rotate(-90)"/>
+  </g>
+  <text x="428" y="74" fill="#eee" font-size="15"><tspan fill="#aaa">warm </tspan><tspan font-weight="bold">53m</tspan> <tspan fill="#aaa">cache</tspan></text>
+  <!-- Master prompt button -->
+  <rect x="580" y="55" width="200" height="30" rx="8" fill="#3a3a3a"/>
+  <text x="598" y="75" font-size="15" fill="#ff8a80">✦ </text>
+  <text x="616" y="75" font-size="15" font-weight="bold" fill="#ff8a80">Master prompt</text>
+  <!-- prompt box -->
+  <rect x="20" y="115" width="860" height="60" rx="10" fill="#252525" stroke="#3a3a3a"/>
+  <text x="36" y="150" fill="#777" font-size="14">Type a draft…</text>
+</svg>
