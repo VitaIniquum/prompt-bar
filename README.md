@@ -8,11 +8,11 @@ The bar only reads figures Claude Code already has. It makes no model calls. Onl
 
 Working in Claude Code leaves you guessing:
 
-- Usage limits hit without warning mid-task
-- Context fills up and replies slow down or compaction starts
-- The prompt cache goes cold and the next request re-sends the whole conversation at full cost
-- Checking any of this means running a command or opening a panel
-- Better prompts take extra typing and a second pass
+- ❌ Usage limits hit without warning mid-task
+- ❌ Context fills up and replies slow down or compaction starts
+- ❌ The prompt cache goes cold and the next request re-sends the whole conversation at full cost
+- ❌ Checking any of this means running a command or opening a panel
+- ❌ Better prompts take extra typing and a second pass
 
 prompt-bar solves this:
 
