@@ -6,11 +6,21 @@ The bar only reads figures Claude Code already has. It makes no model calls. Onl
 
 ## Why prompt-bar?
 
-- ✅ **Stop hitting limits blind?** The 5-hour and 7-day rings show how much you have used before you are blocked.
-- ✅ **Keep context under control?** The context ring shows how full the window is, before replies slow down or compaction starts.
-- ✅ **Save money on cache misses?** The cache label shows `warm` with minutes left, so you know when a request will be cheap and when it will re-send the whole conversation at full cost.
-- ✅ **Write better prompts without sending them?** Master prompt rewrites your draft and leaves it in the box for you to read first.
-- ✅ **Need to run a command to check any of this?** No. It stays on screen.
+Working in Claude Code leaves you guessing:
+
+- Usage limits hit without warning mid-task
+- Context fills up and replies slow down or compaction starts
+- The prompt cache goes cold and the next request re-sends the whole conversation at full cost
+- Checking any of this means running a command or opening a panel
+- Better prompts take extra typing and a second pass
+
+prompt-bar solves this:
+
+- ✅ **Limits in view**: 5-hour and 7-day rings show how much you have used
+- ✅ **Context in view**: the context ring shows how full the window is
+- ✅ **Cache in view**: `warm` with minutes left, or `cold`
+- ✅ **Stronger prompts**: Master prompt rewrites your draft and leaves it in the box for you to read before you send
+- ✅ **No extra calls**: the bar reads figures Claude Code already has; only Master prompt calls the model
 
 ## What you see
 
